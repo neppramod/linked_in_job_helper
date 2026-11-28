@@ -55,7 +55,8 @@ function computeFit(text, extra = {}) {
   const years = [...new Set([...text.matchAll(/(?<![\d.])(\d{1,2})\s*\+?\s*(?:or more\s+|plus\s+)?(?:years|yrs)\b/gi)]
     .map(m => +m[1]).filter(n => n > 0 && n <= 30))].sort((a, b) => a - b);
 
-  const types = TYPE_RES.map(g => ({ label: g.label, avoid: g.avoid, count: (text.match(g.re) || []).length }))
+  const typeText = stripBoilerplate(text);   // EEO lines mention "military status"
+  const types = TYPE_RES.map(g => ({ label: g.label, avoid: g.avoid, count: (typeText.match(g.re) || []).length }))
     .filter(g => g.count > 0)
     .sort((a, b) => b.count - a.count)
     .slice(0, 2);

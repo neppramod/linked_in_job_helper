@@ -195,7 +195,7 @@ function scanDescription() {
   if (old && old.dataset.ljcFor !== id) old.remove();
   if (!id || !desc || !DESC_RE || document.getElementById('ljc-banner')) return;
 
-  const text = cardPieces(desc).join(' | ');
+  const text = stripBoilerplate(cardPieces(desc).join(' | '));
   const hits = [...new Set([...text.matchAll(new RegExp(DESC_RE.source, 'gi'))].map(m => m[1]))];
   if (!hits.length) return;
 

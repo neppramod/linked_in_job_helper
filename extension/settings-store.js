@@ -75,6 +75,16 @@ const GOV_PRESET = {
     'Political Organizations']
 };
 
+// Equal-opportunity and legal text ("...veteran or military status...") is on almost every US
+// posting. Drop those sentences before guessing the company type or flagging a description, so they
+// don't make an ordinary company look like Government/Defense.
+const BOILERPLATE_RE = /equal (employment )?opportunity|affirmative action|\bEEO\b|protected veteran|veteran (or|and|\/) military|military (or|and|\/) veteran|(veteran|military) status|characteristics? protected by|protected by (federal|state|local|applicable)? ?law|without regard to|regardless of (race|sex|gender|age|religion)|reasonable accommodation/i;
+
+function stripBoilerplate(text) {
+  return String(text || '').split(/(?<=[a-z0-9)][.!?])\s+|\s*\|\s*|\n+/)
+    .filter(s => s && !BOILERPLATE_RE.test(s)).join(' | ');
+}
+
 // Company types guessed from the job description (top 2 shown in the fit panel).
 function companyTypes(settings) {
   return [
