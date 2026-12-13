@@ -100,7 +100,7 @@ async function addJob(info, extra = {}) {
     company: info.company || '',
     title: info.title || '',
     link: info.link,
-    status: 'Saved',
+    status: 'Applied',
     fit: extra.fit || extra.verdict || '',
     salary: extra.salary || '',
     industry: extra.industry || '',
